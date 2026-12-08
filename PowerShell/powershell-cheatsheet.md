@@ -19,8 +19,11 @@ pwd
 
 Set-Location C:\Users
 cd C:\Users
+GET-PSDrive
 
 cd ..
+
+
 ```
 
 ---
