@@ -25,7 +25,42 @@ cd ..
 
 
 ```
+## Working with Drives
 
+Use the following command to view available volumes and drive letters:
+
+```powershell
+Get-Volume
+```
+
+Example output:
+
+```text
+DriveLetter FileSystemLabel
+----------- ---------------
+C           Windows
+E           T7 Shield
+```
+
+To access a drive, use its drive letter rather than its volume label.
+
+For example, if the volume label is **T7 Shield** and the drive letter is **E**, switch to the drive using:
+
+```powershell
+E:
+```
+
+To view the contents of the drive:
+
+```powershell
+dir
+```
+
+Notes:
+
+- PowerShell uses drive letters (C:, D:, E:) for navigation.
+- The volume label (e.g. T7 Shield) is a friendly name and cannot be used directly to navigate to the drive.
+- Use `Get-Volume` or `Get-PSDrive` to identify the correct drive letter.
 ---
 
 ## Listing Files and Directories
