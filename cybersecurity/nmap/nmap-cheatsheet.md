@@ -362,7 +362,7 @@ nmap -F -e eth0 192.168.40.0/24 --excludefile ip.txt
 ```bash
 ip route get 192.168.40.20
 ```
-
+---
 ## 📚 References
 
 - Official reference guide: <https://nmap.org/book/man.html>
