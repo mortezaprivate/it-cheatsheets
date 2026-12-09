@@ -154,7 +154,7 @@ nmap -r -p 20-25 192.168.40.20
 - When wanting a predictable scanning order.
 - Useful for learning and troubleshooting.
 
-**NOTE:** It does not generally improve scan speed or accuracy.
+*NOTE:* It does not generally improve scan speed or accuracy.
 ---
 ## 🧠 Service & OS Detection
 
