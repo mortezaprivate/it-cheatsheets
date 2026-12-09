@@ -34,6 +34,7 @@ brew install nmap            # macOS
 # Windows: download installer from https://nmap.org/download.html
 
 nmap --version               # Check installed version
+nmap -V                      # Check installed version
 nmap -h                      # Help / list of options
 man nmap                     # Full manual
 ```
