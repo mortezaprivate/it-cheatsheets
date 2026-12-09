@@ -118,6 +118,25 @@ nmap -6 2001:db8::1
 | `nmap --top-ports 20 target` | The 20 most common ports |
 | `nmap --open target` | Only show open ports in the output (cleaner) |
 
+Show Scan Reasons (--reason)
+
+Display the reason Nmap assigned to each port state.
+
+Example:
+  nmap --reason 192.168.40.20
+
+Example output:
+
+  22/tcp   open   ssh   syn-ack
+  80/tcp   closed   http   reset
+
+Common reasons:
+- syn-ack - Target responded with SYN-ACK; port is open.
+- reset - Target responded with TCP RST; port is closed.
+- no-response - No response received.
+
+Useful for: Understanding why Nmap classified a port as open, closed or filtered.
+
 ---
 
 ## 🧠 Service & OS Detection
