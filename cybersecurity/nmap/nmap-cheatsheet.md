@@ -118,6 +118,7 @@ nmap -6 2001:db8::1
 | `nmap --top-ports 20 target` | The 20 most common ports |
 | `nmap --open target` | Only show open ports in the output (cleaner) |
 
+---
 Show Scan Reasons (--reason)
 
 Display the reason Nmap assigned to each port state.
