@@ -144,7 +144,7 @@ Useful for: Understanding why Nmap classified a port as open, closed or filtered
 **Sequential Port Scanning**
   Disables Nmap's default port randomisation and scans ports in numerical order.
 **Example**
-``bash
+```bash
 nmap -r -p 20-25 192.168.40.20
 ```
 **Scanning Order:**
