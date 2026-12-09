@@ -97,6 +97,7 @@ sudo ip link set eth0 down
 ```bash
 sudo ip link set eth0 mtu 1500
 ```
+*MTU, stands for Maximum Transmission Unit, is the maximum size of a packet (more precisely, the network-layer packet) that a network interface can transmit in a single frame without fragmentation.*
 
 ### Rename an interface
 
