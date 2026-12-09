@@ -109,6 +109,7 @@ sudo ip link set eth0 name ens33
 ```bash
 sudo ip link set eth0 promisc on
 ```
+**Promiscuous mode allows a network interface to receive all network packets it can on the network segment, even if those packets aren't specifically addressed to that interface's MAC address.**
 
 ### Disable promiscuous mode
 
