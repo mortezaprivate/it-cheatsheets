@@ -118,6 +118,7 @@ nmap -6 2001:db8::1
 | `nmap --top-ports 20 target` | The 20 most common ports |
 | `nmap --open target` | Only show open ports in the output (cleaner) |
 
+Please note: 'U' and 'T' in here both stand for UDP and TCP, respectively. We're basically saying use UDP port 53 or TCP port 80 in this example.
 ---
 Show Scan Reasons (--reason)
 
