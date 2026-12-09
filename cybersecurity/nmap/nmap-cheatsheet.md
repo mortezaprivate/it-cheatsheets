@@ -117,8 +117,9 @@ nmap -6 2001:db8::1
 | `nmap -F target` | **Fast** – only the top 100 ports |
 | `nmap --top-ports 20 target` | The 20 most common ports |
 | `nmap --open target` | Only show open ports in the output (cleaner) |
+| `nmap -r -p 20-25 192.168.40.20` | Sequential Port Scanning (-r) |
 
-Please note: 'U' and 'T' in here both stand for UDP and TCP, respectively. We're basically saying use UDP port 53 or TCP port 80 in this example.
+*Please note: 'U' and 'T' in here both stand for UDP and TCP, respectively. We're basically saying use UDP port 53 or TCP port 80 in this example.*
 ---
 Show Scan Reasons (--reason)
 
@@ -140,7 +141,21 @@ Common reasons:
 Useful for: Understanding why Nmap classified a port as open, closed or filtered.
 
 ---
+**Sequential Port Scanning**
+  Disables Nmap's default port randomisation and scans ports in numerical order.
+**Example**
+``bash
+nmap -r -p 20-25 192.168.40.20
+```
+**Scanning Order:**
+20 -> 21 -> 22 -> 23 -> 24 -> 25
+**When to use it:**
+- When observing scan activity in Wireshark or tcpdump
+- When wanting a predictable scanning order.
+- Useful for learning and troubleshooting.
 
+**NOTE:** It does not generally improve scan speed or accuracy.
+---
 ## 🧠 Service & OS Detection
 
 *"What's actually running on those ports?"*
