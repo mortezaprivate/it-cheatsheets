@@ -24,6 +24,18 @@ Common objects:
 | `maddr` | Manage multicast addresses |
 | `monitor` | Monitor network changes |
 
+## Commonly Used Commands
+| Command | What it tells you |
+| ip addr show | All interface IP Configuration | 
+| ip -br addr | Brief interface/IP overview | 
+| ip -br -4 addr | Brief IPv4 overview | 
+| ip link show | Interface and MAC information |
+| ip route | Routing table and default gateway | 
+| ip route get IP | Interface used to reach a destination | 
+| hostname -I | Assigned IP addresses | 
+| ip neigh show | Discovered neighbours and MAC addresses | 
+| sudo arp-scan --localnet | Discover devices on the local network |
+
 ## 2. IP Address Management
 
 ### Display IP addresses
