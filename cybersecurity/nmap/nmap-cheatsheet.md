@@ -37,6 +37,9 @@ nmap --version               # Check installed version
 nmap -V                      # Check installed version
 nmap -h                      # Help / list of options
 man nmap                     # Full manual
+
+nmap -v 45.33.32.156         # Verbosity of the output
+nmap -vv 45.33.32.156        # Increase the verbosity of the output even more
 ```
 
 ```bash
@@ -62,6 +65,14 @@ nmap scanme.nmap.org         # Scan by hostname
 | `nmap -iR 10` | Scan 10 random hosts (⚠️ don't do this – you don't own them) |
 
 ---
+### IPv6 Scan (-6)
+
+Enables IPv6 scanning in Nmap.
+
+**Example:**
+```bash
+nmap -6 2001:db8::1
+```
 
 ## 📡 Host Discovery
 
@@ -291,6 +302,66 @@ nmap -sV -T4 scanme.nmap.org
 - **GUI option:** [Zenmap](https://nmap.org/zenmap/) is the official graphical front-end — handy for seeing the command a profile builds.
 
 ---
+
+### Specify Network Interface (-e)
+
+The `-e` option tells Nmap which network interface to use when performing a scan.
+
+**Syntax:**
+```bash
+nmap -e <interface> <target>
+```
+
+**Example:**
+```bash
+nmap -e eth0 192.168.40.20
+```
+
+This tells Nmap to scan `192.168.40.20` using the `eth0` network interface.
+
+**How to identify your network interfaces:**
+```bash
+ip -br addr
+```
+
+**Common interface names:**
+- `eth0` – Ethernet interface (can be virtual in a VM).
+- `eth1` – Another Ethernet interface.
+- `wlan0` – Wireless interface.
+- `tun0` – VPN tunnel interface.
+- `lo` – Loopback interface.
+
+**Combining with other options:**
+
+Fast scan using a specific interface:
+```bash
+nmap -F -e eth0 192.168.40.20
+```
+
+Scan an entire subnet:
+```bash
+nmap -e eth0 192.168.40.0/24
+```
+
+Scan a subnet while excluding specified IP addresses:
+```bash
+nmap -F -e eth0 192.168.40.0/24 --excludefile ip.txt
+```
+
+**When to use it:**
+- When your machine has multiple network interfaces.
+- When you want to specify which network adapter Nmap should use.
+- When working with virtual machines, VPNs or multiple networks.
+
+**Important:**
+- `-e` specifies the interface; it does not assign an IP address.
+- The interface should be configured and have a suitable route to the target.
+- Use `ip route get <target-IP>` to check which interface Linux would normally use to reach a target.
+
+**Useful command:**
+```bash
+ip route get 192.168.40.20
+```
 
 ## 📚 References
 
