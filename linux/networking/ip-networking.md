@@ -26,6 +26,7 @@ Common objects:
 
 ## Commonly Used Commands
 | Command | What it tells you |
+| --- | --- |
 | ip addr show | All interface IP Configuration | 
 | ip -br addr | Brief interface/IP overview | 
 | ip -br -4 addr | Brief IPv4 overview | 
