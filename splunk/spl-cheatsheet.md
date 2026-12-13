@@ -59,6 +59,7 @@ index=web "connection refused"  ``` exact phrase ```
 | `status!=200` | Events where `status` **exists** and isn't 200 |
 | `NOT status=200` | Same as above **plus** events with no `status` field at all |
 
+[Full explanation with example output](explanations/not-equal-vs-not.md)
 ### Comparison operators
 `=`, `!=`, `<`, `<=`, `>`, `>=`
 
