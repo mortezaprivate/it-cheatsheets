@@ -1,6 +1,7 @@
 # `!=` vs `NOT` in SPL
 
 [← Back to the SPL cheat sheet](../spl-cheatsheet.md)
+[Jump to stats](#1-basics)
 
 ## Summary
 
