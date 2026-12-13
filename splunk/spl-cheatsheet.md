@@ -132,6 +132,7 @@ Keeps (or removes, with `!=`) results that match a regular expression.
 index=web | regex uri="\.(php|asp)$"
 index=web | regex user!="^svc_"
 ```
+[Full explanation with example output](explanations/regex-command.md)
 
 ### `dedup`
 Removes duplicate results, keeping the first one seen.
