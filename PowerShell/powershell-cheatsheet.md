@@ -92,7 +92,61 @@ Get-Content notes.txt
 
 type notes.txt
 ```
+## Writing to Files
 
+```powershell
+Set-Content notes.txt -Value "Hello"
+Add-Content notes.txt -Value "Another line"
+```
+
+* `Set-Content` writes text to a file and creates it if needed. **It replaces what's already there.**
+* `Add-Content` adds to the end and keeps the existing text.
+* `-Value` is the text to write.
+
+## Opening and Paging Files
+
+```powershell
+notepad notes.txt
+Get-Content notes.txt | more
+```
+
+* `notepad` opens the file in Notepad.
+* `more` shows one page at a time (Space = next page, Q = quit).
+
+## File Details and the Pipe
+
+```powershell
+Get-Item notes.txt
+Get-Item notes.txt | Select-Object Name, Length
+```
+
+* `Get-Item` gets information about a file, not the text inside it.
+* `|` (pipe) passes the result of one command to the next.
+* `Select-Object` shows only the properties you choose.
+* `Length` is the file size in bytes.
+
+## Alternate Data Streams (ADS)
+
+```powershell
+Set-Content notes.txt -Stream secret -Value "Hidden text"
+Get-Item notes.txt -Stream *
+Get-Content notes.txt -Stream secret
+Remove-Item notes.txt -Stream secret
+```
+
+* `-Stream` works on a named stream instead of the normal content.
+* `*` means "all", so `-Stream *` lists every stream.
+* **Without `-Stream`, `Remove-Item` deletes the whole file.**
+
+```powershell
+Get-Content file.pdf -Stream Zone.Identifier
+Unblock-File file.pdf
+```
+
+* `Zone.Identifier` shows where a downloaded file came from (`ZoneId=3` = internet).
+* `Unblock-File` removes that mark. Only use it on files you trust.
+
+See also: [NTFS notes](../windows/ntfs.md) | [ADS practical](../cybersecurity/practical/ads-demo.md)
 ---
 
 ## Copying, Moving and Deleting
